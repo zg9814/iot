@@ -1,0 +1,68 @@
+.task-title {
+  max-width: 440rpx;
+}
+
+.detail-subtitle {
+  margin-top: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eef2f7;
+}
+
+.detail-row text:first-child {
+  color: #697386;
+  flex-shrink: 0;
+}
+
+.detail-row text:last-child {
+  text-align: right;
+}
+
+.content-block {
+  margin-top: 20rpx;
+  line-height: 1.7;
+}
+
+.reject-card {
+  border-left: 8rpx solid #dc2626;
+}
+
+.section-title {
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.timeline-item {
+  padding: 16rpx 0;
+  border-top: 1rpx solid #eef2f7;
+}
+
+.timeline-item:first-of-type {
+  border-top: 0;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 200rpx;
+  box-sizing: border-box;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: #f8fafc;
+}
+
+.photo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.photo-bar button {
+  width: 220rpx;
+  margin: 0;
+}

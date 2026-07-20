@@ -1,0 +1,33 @@
+.detail-subtitle {
+  margin-top: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #eef2f7;
+}
+
+.detail-row:last-child {
+  border-bottom: 0;
+}
+
+.detail-row text:first-child {
+  color: #697386;
+  flex-shrink: 0;
+}
+
+.detail-row text:last-child {
+  text-align: right;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 180rpx;
+  box-sizing: border-box;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: #f8fafc;
+}

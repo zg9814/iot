@@ -1,0 +1,35 @@
+<view class="page">
+  <view wx:if="{{!device.id}}" class="empty">设备加载中</view>
+
+  <view wx:else>
+    <view class="card">
+      <view class="between">
+        <view class="title">{{device.name}}</view>
+        <view class="tag {{device.status === 'online' ? 'success' : 'danger'}}">{{device.status === 'online' ? '在线' : '离线'}}</view>
+      </view>
+      <view class="subtle detail-subtitle">{{device.stationName || '未关联站点'}} · {{device.type || '-'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="detail-row"><text>MN编号</text><text>{{device.mn || '-'}}</text></view>
+      <view class="detail-row"><text>协议</text><text>{{device.protocol || '-'}}</text></view>
+      <view class="detail-row"><text>最后在线</text><text>{{device.lastOnlineText}}</text></view>
+      <view class="detail-row"><text>备注</text><text>{{device.remark || '-'}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="between">
+        <view class="section-title">最新数据</view>
+        <button class="ghost-btn small-btn" bindtap="loadLatestData">刷新</button>
+      </view>
+      <view wx:if="{{rows.length === 0}}" class="subtle">暂无数据</view>
+      <view wx:for="{{rows}}" wx:key="factorCode" class="data-row">
+        <view>
+          <view class="factor-name">{{item.factorName || item.factorCode}}</view>
+          <view class="subtle">{{item.timeText}}</view>
+        </view>
+        <view class="data-value {{item.isAlarm ? 'alarm' : ''}}">{{item.value !== null && item.value !== undefined ? item.value : '-'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

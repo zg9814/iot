@@ -1,0 +1,31 @@
+-- HJ 818-2018 5.2.3: monitoring data shall be backed up once per quarter.
+-- Water-station records can use the same ledger without applying the air-only quarterly alert.
+CREATE TABLE IF NOT EXISTS data_backup_record (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    station_id BIGINT NOT NULL,
+    backup_type VARCHAR(30) NOT NULL,
+    period_start DATE NOT NULL,
+    period_end DATE NOT NULL,
+    backup_set_name VARCHAR(200),
+    storage_location VARCHAR(500),
+    file_size_bytes BIGINT,
+    checksum_algorithm VARCHAR(20),
+    checksum_value VARCHAR(160),
+    started_at DATETIME NOT NULL,
+    completed_at DATETIME NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    failure_reason VARCHAR(1000),
+    verification_status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    verification_method VARCHAR(30),
+    restored_item_count BIGINT,
+    verified_at DATETIME,
+    verifier_id BIGINT,
+    verification_remark VARCHAR(1000),
+    operator_id BIGINT,
+    remark VARCHAR(1000),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_backup_station_period (station_id, period_start, period_end),
+    INDEX idx_backup_status_verification (status, verification_status),
+    INDEX idx_backup_completed (completed_at)
+);

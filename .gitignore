@@ -1,0 +1,34 @@
+# Java/Maven build output
+target/
+src/main/resources/static/
+
+# Frontend dependencies and tool caches
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/node_modules/.vite/
+
+# Local browser and test artifacts
+.playwright-cli/
+output/
+
+# IDE and operating-system files
+.claude/settings.local.json
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+tmp/
+
+# Local deployment helpers and captured device data
+/_*.py
+/a123_raw_packets.txt
+/query.sql
+/query_factors.sql
+/_other_files/deploy*.py
+/_other_files/check_factor.py

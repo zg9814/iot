@@ -1,0 +1,25 @@
+[Unit]
+Description=Yunwei Platform - Environmental Monitoring Operations
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/yunwei-platform
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar yunwei-platform-2.0.0.jar --spring.config.location=classpath:/,file:./application.yml
+Restart=always
+RestartSec=10
+SuccessExitStatus=143
+
+# 日志输出到 journal
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=yunwei-platform
+
+# 安全限制
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/yunwei-files /opt/yunwei-platform
+
+[Install]
+WantedBy=multi-user.target

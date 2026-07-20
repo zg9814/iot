@@ -1,0 +1,53 @@
+.login-page {
+  min-height: 100vh;
+  padding: 96rpx 32rpx 32rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #eaf2ff 0%, #f5f7fb 48%);
+}
+
+.brand {
+  margin-bottom: 56rpx;
+  text-align: center;
+}
+
+.brand-mark {
+  width: 104rpx;
+  height: 104rpx;
+  line-height: 104rpx;
+  border-radius: 28rpx;
+  background: #1f6feb;
+  color: #fff;
+  font-size: 48rpx;
+  font-weight: 800;
+  margin: 0 auto 24rpx;
+}
+
+.brand-title {
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.brand-subtitle {
+  margin-top: 12rpx;
+  color: #697386;
+}
+
+.login-card {
+  padding: 32rpx;
+}
+
+.captcha-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.captcha-input {
+  flex: 1;
+}
+
+.captcha-img {
+  width: 220rpx;
+  height: 88rpx;
+  border-radius: 12rpx;
+  background: #f3f4f6;
+}

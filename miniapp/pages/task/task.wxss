@@ -1,0 +1,44 @@
+.segmented {
+  display: flex;
+  padding: 8rpx;
+  gap: 8rpx;
+  overflow-x: auto;
+}
+
+.seg {
+  min-width: 128rpx;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  color: #697386;
+  flex-shrink: 0;
+}
+
+.seg.active {
+  background: #1f6feb;
+  color: #fff;
+  font-weight: 700;
+}
+
+.card-title {
+  max-width: 440rpx;
+  font-weight: 700;
+}
+
+.task-card .subtle {
+  margin-top: 12rpx;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: #8a94a6;
+  font-size: 24rpx;
+  margin-top: 14rpx;
+}
+
+.load-more {
+  text-align: center;
+  color: #1f6feb;
+  padding: 24rpx 0 40rpx;
+}

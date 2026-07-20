@@ -1,0 +1,26 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="brand-mark">运</view>
+    <view class="brand-title">运维管理平台</view>
+    <view class="brand-subtitle">现场运维执行端</view>
+  </view>
+
+  <view class="card login-card">
+    <view class="field">
+      <view class="field-label">账号</view>
+      <input class="input" value="{{form.username}}" placeholder="请输入账号" bindinput="onInput" data-field="username" />
+    </view>
+    <view class="field">
+      <view class="field-label">密码</view>
+      <input class="input" value="{{form.password}}" password placeholder="请输入密码" bindinput="onInput" data-field="password" />
+    </view>
+    <view class="field">
+      <view class="field-label">验证码</view>
+      <view class="captcha-row">
+        <input class="input captcha-input" value="{{form.captchaCode}}" placeholder="验证码" bindinput="onInput" data-field="captchaCode" />
+        <image class="captcha-img" src="{{captchaImage}}" mode="aspectFit" bindtap="loadCaptcha" />
+      </view>
+    </view>
+    <button class="primary-btn" loading="{{loading}}" bindtap="submit">登录</button>
+  </view>
+</view>

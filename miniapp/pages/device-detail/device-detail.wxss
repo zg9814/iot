@@ -1,0 +1,55 @@
+.detail-subtitle {
+  margin-top: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eef2f7;
+}
+
+.detail-row:last-child {
+  border-bottom: 0;
+}
+
+.detail-row text:first-child {
+  color: #697386;
+  flex-shrink: 0;
+}
+
+.detail-row text:last-child {
+  text-align: right;
+}
+
+.section-title {
+  font-weight: 700;
+}
+
+.small-btn {
+  width: 132rpx;
+  margin: 0;
+  font-size: 24rpx;
+}
+
+.data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #eef2f7;
+}
+
+.factor-name {
+  font-weight: 700;
+}
+
+.data-value {
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.data-value.alarm {
+  color: #dc2626;
+}

@@ -1,0 +1,69 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.refresh-btn {
+  width: 144rpx;
+  margin: 0;
+  font-size: 24rpx;
+}
+
+.stats-grid,
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+}
+
+.stat-card {
+  margin-bottom: 0;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: 800;
+}
+
+.stat-label {
+  color: #697386;
+  margin-top: 8rpx;
+}
+
+.stat-card.danger .stat-value {
+  color: #dc2626;
+}
+
+.stat-card.warning .stat-value {
+  color: #d97706;
+}
+
+.stat-card.success .stat-value {
+  color: #16a34a;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin: 28rpx 0 16rpx;
+}
+
+.section-head .section-title {
+  margin-bottom: 0;
+}
+
+.quick {
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.card-title {
+  max-width: 460rpx;
+  font-weight: 700;
+}
+
+.alarm-card .subtle {
+  margin-top: 10rpx;
+}

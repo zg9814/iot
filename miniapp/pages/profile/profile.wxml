@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="card profile-card">
+    <view class="avatar">{{initial}}</view>
+    <view>
+      <view class="title">{{user.realName || user.username || '用户'}}</view>
+      <view class="subtle">{{roleText}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="detail-row"><text>账号</text><text>{{user.username || '-'}}</text></view>
+    <view class="detail-row"><text>角色</text><text>{{roleText}}</text></view>
+    <view class="detail-row"><text>服务</text><text>V3 测试环境</text></view>
+    <view class="detail-row"><text>版本</text><text>0.1.0</text></view>
+  </view>
+
+  <view class="card action-list">
+    <view class="action-item" bindtap="refreshUser">刷新用户信息</view>
+    <view class="action-item" bindtap="clearCache">清理本地缓存</view>
+  </view>
+
+  <button class="danger-btn logout-btn" bindtap="logout">退出登录</button>
+</view>

@@ -1,0 +1,65 @@
+<view class="page">
+  <view wx:if="{{!task.id}}" class="empty">任务加载中</view>
+
+  <view wx:else>
+    <view class="card">
+      <view class="between">
+        <view class="title task-title">{{task.title}}</view>
+        <view class="tag {{task.statusClass}}">{{task.statusText}}</view>
+      </view>
+      <view class="subtle detail-subtitle">{{task.typeText}} · {{task.stationName || '未关联站点'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="detail-row"><text>创建人</text><text>{{task.creatorName || '-'}}</text></view>
+      <view class="detail-row"><text>执行人</text><text>{{task.assigneeName || '-'}}</text></view>
+      <view class="detail-row"><text>设备信息</text><text>{{task.equipment || '-'}}</text></view>
+      <view class="detail-row"><text>创建时间</text><text>{{task.timeText}}</text></view>
+      <view class="content-block">{{task.content || '暂无任务内容'}}</view>
+    </view>
+
+    <view wx:if="{{task.rejectReason}}" class="card reject-card">
+      <view class="field-label">驳回原因</view>
+      <view>{{task.rejectReason}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">执行记录</view>
+      <view wx:if="{{executions.length === 0}}" class="subtle">暂无执行记录</view>
+      <view wx:for="{{executions}}" wx:key="id" class="timeline-item">
+        <view>{{item.executorName || '执行人'}} · {{item.timeText}}</view>
+        <view class="subtle">{{item.content}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">审批记录</view>
+      <view wx:if="{{approvals.length === 0}}" class="subtle">暂无审批记录</view>
+      <view wx:for="{{approvals}}" wx:key="id" class="timeline-item">
+        <view>{{item.approverName || '审批人'}} · {{item.actionText}}</view>
+        <view class="subtle">{{item.reason || '-'}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{showActionForm}}" class="card">
+      <view class="field-label">{{actionMode === 'resubmit' ? '重新提交内容' : '执行内容'}}</view>
+      <textarea class="textarea" value="{{actionContent}}" placeholder="请输入现场处理过程、检测结果等" bindinput="onContentInput" />
+      <view class="photo-bar">
+        <button class="ghost-btn" bindtap="chooseImages">选择照片</button>
+        <text class="subtle">已选 {{images.length}} 张</text>
+      </view>
+    </view>
+
+    <view class="btn-row action-bar">
+      <button wx:if="{{canExecute}}" class="primary-btn" bindtap="showExecute">执行</button>
+      <button wx:if="{{canResubmit}}" class="primary-btn" bindtap="showResubmit">重新提交</button>
+      <button wx:if="{{showActionForm}}" class="primary-btn" loading="{{submitting}}" bindtap="submitAction">提交</button>
+    </view>
+
+    <view wx:if="{{isAdmin}}" class="btn-row">
+      <button wx:if="{{canApprove}}" class="primary-btn" bindtap="approvePass">通过</button>
+      <button wx:if="{{canApprove}}" class="danger-btn" bindtap="approveReject">驳回</button>
+      <button wx:if="{{canComplete}}" class="primary-btn" bindtap="complete">完成</button>
+    </view>
+  </view>
+</view>

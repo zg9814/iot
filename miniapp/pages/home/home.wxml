@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="hero card">
+    <view>
+      <view class="title">{{user.realName || user.username || '运维人员'}}</view>
+      <view class="subtle">{{roleText}} · {{today}}</view>
+    </view>
+    <button class="ghost-btn refresh-btn" bindtap="loadData">刷新</button>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card card danger">
+      <view class="stat-value">{{alarmCount}}</view>
+      <view class="stat-label">最新报警</view>
+    </view>
+    <view class="stat-card card warning">
+      <view class="stat-value">{{taskStats.pending || 0}}</view>
+      <view class="stat-label">待执行</view>
+    </view>
+    <view class="stat-card card success">
+      <view class="stat-value">{{deviceStats.online || 0}}</view>
+      <view class="stat-label">在线设备</view>
+    </view>
+    <view class="stat-card card">
+      <view class="stat-value">{{deviceStats.offline || 0}}</view>
+      <view class="stat-label">离线设备</view>
+    </view>
+  </view>
+
+  <view class="section-title">快捷入口</view>
+  <view class="quick-grid">
+    <view class="quick card" bindtap="goAlarmActive">处理报警</view>
+    <view class="quick card" bindtap="goTaskPending">执行任务</view>
+    <view class="quick card" bindtap="goTaskApproval">待审批</view>
+  </view>
+
+  <view class="between section-head">
+    <view class="section-title">最新报警</view>
+    <view class="subtle" bindtap="goAlarm">全部</view>
+  </view>
+  <view wx:if="{{alarms.length === 0}}" class="empty">暂无报警</view>
+  <view wx:for="{{alarms}}" wx:key="id" class="card alarm-card" bindtap="openAlarm" data-id="{{item.id}}">
+    <view class="between">
+      <view class="card-title">{{item.deviceName || '设备'}} · {{item.factorName || item.factorCode || '-'}}</view>
+      <view class="tag {{item.statusClass}}">{{item.statusText}}</view>
+    </view>
+    <view class="subtle">{{item.alarmTypeText}}：{{item.alarmValue || '-'}} / 阈值 {{item.thresholdValue || '-'}}</view>
+    <view class="subtle">{{item.timeText}}</view>
+  </view>
+</view>

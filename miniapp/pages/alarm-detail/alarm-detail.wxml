@@ -1,0 +1,34 @@
+<view class="page">
+  <view wx:if="{{!alarm.id}}" class="empty">未找到报警记录</view>
+
+  <view wx:else>
+    <view class="card">
+      <view class="between">
+        <view class="title">{{alarm.deviceName || '设备'}}</view>
+        <view class="tag {{alarm.statusClass}}">{{alarm.statusText}}</view>
+      </view>
+      <view class="subtle detail-subtitle">{{alarm.factorName || alarm.factorCode || '-'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="detail-row"><text>报警类型</text><text>{{alarm.alarmTypeText}}</text></view>
+      <view class="detail-row"><text>触发值</text><text>{{alarm.alarmValue || '-'}}</text></view>
+      <view class="detail-row"><text>阈值</text><text>{{alarm.thresholdValue || '-'}}</text></view>
+      <view class="detail-row"><text>数据时间</text><text>{{alarm.timeText}}</text></view>
+      <view class="detail-row"><text>处理备注</text><text>{{alarm.handleRemark || '-'}}</text></view>
+    </view>
+
+    <view wx:if="{{showHandleForm}}" class="card">
+      <view class="field-label">处理备注</view>
+      <textarea class="textarea" value="{{remark}}" placeholder="请输入现场处理情况" bindinput="onRemarkInput" />
+    </view>
+
+    <view class="btn-row">
+      <button wx:if="{{alarm.deviceId}}" class="ghost-btn" bindtap="openDevice">设备数据</button>
+      <button wx:if="{{alarm.status === 'active'}}" class="primary-btn" bindtap="toggleHandle">{{showHandleForm ? '收起' : '处理'}}</button>
+      <button wx:if="{{showHandleForm}}" class="primary-btn" bindtap="submitHandle">确认处理</button>
+      <button wx:if="{{alarm.status === 'handled'}}" class="primary-btn" bindtap="resolve">解决</button>
+      <button wx:if="{{isAdmin}}" class="danger-btn" bindtap="remove">删除</button>
+    </view>
+  </view>
+</view>
