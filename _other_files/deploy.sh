@@ -3,11 +3,15 @@ set -e
 
 # ============================================================
 # yunwei-platform 一键部署脚本
-# 用法: ./deploy.sh [服务器地址]
-# 示例: ./deploy.sh 121.40.86.143
+# 用法: ./deploy.sh <服务器地址>
+# 示例: ./deploy.sh 192.168.1.100
 # ============================================================
 
-SERVER="${1:-121.40.86.143}"
+SERVER="${1:-$DEPLOY_SERVER}"
+if [ -z "$SERVER" ]; then
+    echo "ERROR: 请指定目标服务器地址: ./deploy.sh <IP> 或设置 DEPLOY_SERVER 环境变量"
+    exit 1
+fi
 REMOTE_DIR="/opt/yunwei-platform"
 JAR_NAME="yunwei-platform-2.0.0.jar"
 SERVICE_NAME="yunwei-platform"

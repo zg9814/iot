@@ -281,6 +281,11 @@ public class HJ212Service {
             return buildResponseIfNeeded(params, mn);
         }
 
+        if ("3020".equals(cn)) {
+            log.debug("Device status/information packet from MN={}", mn);
+            return buildResponseIfNeeded(params, mn);
+        }
+
         if (dataType == null) {
             log.warn("Unknown CN code: {}", cn);
             return null;

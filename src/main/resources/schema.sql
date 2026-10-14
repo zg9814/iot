@@ -412,16 +412,16 @@ INSERT IGNORE INTO monitoring_standard_rule
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a05024','hourly','Avg','upper',0.20,'mg/m³','2026-03-01','2030-12-31','兼容设备臭氧编码'),
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a21007','rolling_8h','Avg','upper',0.16,'mg/m³','2026-03-01','2030-12-31','日最大8小时平均二级限值；每窗口至少6个有效小时值'),
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a05024','rolling_8h','Avg','upper',0.16,'mg/m³','2026-03-01','2030-12-31','兼容设备臭氧编码；每窗口至少6个有效小时值'),
-('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34002','daily','Avg','upper',0.12,'mg/m³','2026-03-01','2030-12-31','24小时平均过渡限值'),
-('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34004','daily','Avg','upper',0.06,'mg/m³','2026-03-01','2030-12-31','24小时平均过渡限值');
+('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34002','daily','Avg','upper',0.10,'mg/m³','2026-03-01','2030-12-31','24小时平均过渡限值'),
+('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34004','daily','Avg','upper',0.05,'mg/m³','2026-03-01','2030-12-31','24小时平均过渡限值');
 
 INSERT IGNORE INTO monitoring_standard_rule
 (profile_code, profile_name, monitoring_mode, standard_code, standard_level, factor_code, data_type, stat_type, alarm_type, threshold, unit, effective_from, effective_to, remark) VALUES
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a21026','daily_eval','Avg','upper',0.05,'mg/m³','2026-03-01','2030-12-31','自动日评价；至少20个有效小时值'),
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a21004','daily_eval','Avg','upper',0.05,'mg/m³','2026-03-01','2030-12-31','自动日评价；至少20个有效小时值'),
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a21005','daily_eval','Avg','upper',4.0,'mg/m³','2026-03-01','2030-12-31','自动日评价；至少20个有效小时值'),
-('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34002','daily_eval','Avg','upper',0.12,'mg/m³','2026-03-01','2030-12-31','自动日评价；至少20个有效小时值；过渡限值'),
-('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34004','daily_eval','Avg','upper',0.06,'mg/m³','2026-03-01','2030-12-31','自动日评价；至少20个有效小时值；过渡限值'),
+('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34002','daily_eval','Avg','upper',0.10,'mg/m³','2026-03-01','2030-12-31','自动日评价；至少20个有效小时值；过渡限值'),
+('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a34004','daily_eval','Avg','upper',0.05,'mg/m³','2026-03-01','2030-12-31','自动日评价；至少20个有效小时值；过渡限值'),
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a21007','daily_eval','Max8h','upper',0.16,'mg/m³','2026-03-01','2030-12-31','O3日最大8小时平均；通常至少14个有效窗口'),
 ('ambient_air_gb3095_2026_ii_transition','环境空气二级（2026-2030过渡）','ambient_air','GB 3095-2026','二级','a05024','daily_eval','Max8h','upper',0.16,'mg/m³','2026-03-01','2030-12-31','兼容设备臭氧编码；通常至少14个有效窗口');
 
@@ -518,8 +518,12 @@ INSERT IGNORE INTO factor (code, name, unit, alarm_upper, alarm_lower, device_ty
 ('a21006', '颗粒物', 'mg/m³', NULL, NULL, 'air', 12),
 ('a21007', 'O3', 'mg/m³', 0.2, NULL, 'air', 13),
 ('a21026', 'SO2', 'mg/m³', 0.15, NULL, 'air', 14),
-('a34002', 'PM10', 'mg/m³', 0.15, NULL, 'air', 15),
-('a34004', 'PM2.5', 'mg/m³', 0.075, NULL, 'air', 16);
+('a34002', 'PM10', 'mg/m³', 0.10, NULL, 'air', 15),
+('a34004', 'PM2.5', 'mg/m³', 0.05, NULL, 'air', 16);
+
+-- 统一升级颗粒物限值为 GB 3095-2026 过渡期二级限值
+UPDATE factor SET standard_value = 0.10, alarm_upper = 0.10 WHERE code = 'a34002' AND (alarm_upper = 0.15 OR standard_value = 0.15);
+UPDATE factor SET standard_value = 0.05, alarm_upper = 0.05 WHERE code = 'a34004' AND (alarm_upper = 0.075 OR standard_value = 0.075);
 
 -- 设备因子配置（每台设备自定义单位/报警阈值）
 CREATE TABLE IF NOT EXISTS device_factor (

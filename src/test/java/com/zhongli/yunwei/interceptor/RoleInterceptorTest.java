@@ -182,6 +182,23 @@ class RoleInterceptorTest {
                 request("POST", "/api/task/5/approve", "user"), approveResponse, new Object()));
     }
 
+    @Test
+    void onlyAdminCanRegisterUsers() throws Exception {
+        HttpServletResponse adminResponse = mock(HttpServletResponse.class);
+        assertTrue(interceptor.preHandle(
+                request("POST", "/api/auth/register", "admin"), adminResponse, new Object()));
+
+        HttpServletResponse userResponse = mock(HttpServletResponse.class);
+        when(userResponse.getWriter()).thenReturn(new PrintWriter(new StringWriter()));
+        assertFalse(interceptor.preHandle(
+                request("POST", "/api/auth/register", "user"), userResponse, new Object()));
+
+        HttpServletResponse analystResponse = mock(HttpServletResponse.class);
+        when(analystResponse.getWriter()).thenReturn(new PrintWriter(new StringWriter()));
+        assertFalse(interceptor.preHandle(
+                request("POST", "/api/auth/register", "analyst"), analystResponse, new Object()));
+    }
+
     private HttpServletRequest request(String method, String uri, String role) {
         HttpServletRequest request = mock(HttpServletRequest.class);
         when(request.getMethod()).thenReturn(method);

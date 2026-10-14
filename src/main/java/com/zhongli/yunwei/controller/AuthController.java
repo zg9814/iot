@@ -83,7 +83,11 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public Result<?> register(@RequestBody Map<String, String> body) {
+    public Result<?> register(@RequestBody Map<String, String> body, HttpServletRequest request) {
+        String currentRole = (String) request.getAttribute("role");
+        if (!"admin".equals(currentRole)) {
+            return Result.error("仅系统管理员可创建新账号");
+        }
         try {
             authService.register(body.get("username"), body.get("password"),
                     body.get("realName"), body.get("role"));
